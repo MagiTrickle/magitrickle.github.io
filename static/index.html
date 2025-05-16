@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>MagiTrickle</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: #f9f9f9;
+            color: #333;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 0.3em;
+        }
+
+        pre {
+            background: #eee;
+            padding: 1em;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: monospace;
+            font-size: 1em;
+        }
+
+        a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+<h1>MagiTrickle</h1>
+<p>Маршрутизация трафика на основе DNS запросов для роутеров Keenetic (под управлением <a href="https://github.com/The-BB/Entware-Keenetic" target="_blank">Entware</a>) </p>
+<p>
+    <i>(Здесь когда-нибудь будет лендинг)</i>
+</p>
+<p>Установить пакет можно скриптом ниже:</p>
+<pre><code>wget -qO- http://magitrickle.gitlab.io/packages/add_repo.sh | sh
+opkg update && opkg install magitrickle
+/opt/etc/init.d/S99magitrickle start</code></pre>
+<ul>
+    <li>
+        <a href="https://forum.keenetic.ru/topic/20125-magitrickle" target="_blank">Форум на Keenetic Community</a>
+    </li>
+    <li>
+        <a href="https://t.me/MagiTrickle" target="_blank">Канал Telegram</a>
+    </li>
+    <li>
+        <a href="https://t.me/MagiTrickleChat" target="_blank">Чат Telegram</a>
+    </li>
+    <li>
+        <a href="https://gitlab.com/magitrickle/magitrickle" target="_blank">Исходный код</a>
+    </li>
+    <li>
+        <a href="https://hipolink.net/magitrickle" target="_blank">Поддержать проект (Оставить чаевые)</a>
+    </li>
+</ul>
+</body>
+</html>

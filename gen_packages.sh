@@ -40,3 +40,5 @@ for arch in $ENTWARE_DIR/*/; do
   opkg-make-index . > Packages
   gzip -k Packages
 done
+
+cp -r $WORK_DIR/static/* $PAGES_DIR/
