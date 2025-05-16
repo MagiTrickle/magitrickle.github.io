@@ -1,41 +1,42 @@
 #!/bin/bash
 
-WORKDIR=$(pwd)
+WORK_DIR=$(pwd)
 
-PAGESDIR="$WORKDIR/public"
-PACKAGESDIR="$PAGESDIR/packages"
-ENTWAREDIR="$PACKAGESDIR/entware"
+PAGES_DIR="$WORK_DIR/public"
+PACKAGES_DIR="$PAGES_DIR/packages"
+ENTWARE_DIR="$PACKAGES_DIR/entware"
 
 download_latest_release() {
   GITLAB_HOST="$1"
   PROJECT_ID="$2"
   ASSET_LINKS=$(curl -s "$GITLAB_HOST/api/v4/projects/$PROJECT_ID/releases" | jq '.[0].assets.links[].direct_asset_url')
   for link in $ASSET_LINKS; do
+      link=$(echo $link | jq -r)
       curl -LO "$link"
   done
 }
 
 # Download packages
-DOWNLOADDIR=$(mktemp -d)
-cd $DOWNLOADDIR
+DOWNLOAD_DIR=$(mktemp -d)
+cd $DOWNLOAD_DIR
 download_latest_release "https://gitlab.com" 69165954
 
 # Move packages to their architecture
-for ipk in $DOWNLOADDIR/*.ipk; do
+for ipk in $DOWNLOAD_DIR/*.ipk; do
   cd $(mktemp -d)
   tar -xf "$ipk"
   mkdir -p control
   tar -xf control.tar.* -C control
   arch=$(grep '^Architecture:' control/control | awk '{print $2}')
-  dest="$PACKAGESDIR/$arch"
+  dest="$ENTWARE_DIR/$arch"
   mkdir -p "$dest"
   mv "$ipk" "$dest/"
 done
 
 # Generate Packages files
-for arch in $ENTWAREDIR/*; do
+for arch in $ENTWARE_DIR/*/; do
   [[ ! -d $arch ]] && continue
-  cd $arch
+  cd "$arch"
   opkg-make-index . > Packages
   gzip -k Packages
 done
