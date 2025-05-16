@@ -1,0 +1,13 @@
+image: alpine:latest
+
+pages:
+  stage: pages
+  pages:
+    publish: public
+  rules:
+    - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
+    - when: manual
+  before_script:
+    - apk add opkg-utils curl jq bash
+  script:
+    - ./gen_packages.sh
