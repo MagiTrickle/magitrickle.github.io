@@ -1,22 +1,34 @@
-baseURL: https://bin.magitrickle.dev/
+# Hugo configuration file
 title: MagiTrickle
-theme: hugo-book
 
-disablePathToLower: false
-enableGitInfo: false
+# import hextra as module
+module:
+  imports:
+    - path: github.com/imfing/hextra
 
 markup:
+  # allow raw html
   goldmark:
     renderer:
       unsafe: true
-  tableOfContents:
-    startLevel: 1
+
+  # enable hextra syntax highlight
+  highlight:
+    noClasses: false
+
+menu:
+  main:
+    - name: GitLab
+      weight: 99
+      url: "https://gitlab.com/magitrickle/magitrickle"
+      params:
+        icon: gitlab
 
 params:
-  BookTheme: "auto"
-  BookToC: true
-  BookFavicon: "favicon.png"
-  BookLogo: "logo256.png"
-  BookSection: docs
-  BookSearch: false
-  BookComments: false
+  navbar:
+    displayTitle: true
+    displayLogo: false
+
+  footer:
+    displayCopyright: false
+    displayPoweredBy: true
