@@ -1,18 +1,44 @@
 stages:
   - pages
 
-image: alpine:edge
-
-pages:
-  stage: pages
-  pages:
-    publish: public
+.default-rules:
   rules:
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
     - when: manual
+
+packages:
+  image: alpine:edge
+  stage: pages
+  extends: .default-rules
   before_script:
     - echo "https://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories
     - apk update
     - apk add opkg-utils curl jq bash
   script:
     - ./gen_packages.sh
+  artifacts:
+    paths:
+      - public
+
+hugo:
+  image: registry.gitlab.com/pages/hugo:latest
+  stage: pages
+  extends: .default-rules
+  script:
+    - cd hugo && hugo --minify --destination ../public
+  artifacts:
+    paths:
+      - public
+
+finalizing:
+  image: alpine:edge
+  stage: pages
+  extends: .default-rules
+  needs:
+    - packages
+    - hugo
+  before_script:
+    - mkdir ./public -p
+  script:
+    - cp -r ./static/* ./public/
+  publish: public

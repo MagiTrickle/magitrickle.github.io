@@ -41,4 +41,3 @@ for arch in $ENTWARE_DIR/*/; do
   gzip -k Packages
 done
 
-cp -r $WORK_DIR/static/* $PAGES_DIR/
