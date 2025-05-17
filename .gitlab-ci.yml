@@ -1,6 +1,7 @@
 stages:
   - generating
   - pages
+  - deploy
 
 variables:
   GIT_SUBMODULE_STRATEGY: normal
@@ -48,3 +49,16 @@ pages:
   script:
     - cp -r ./static/* ./public/
   publish: public
+
+deploy:
+  image: alpine:latest
+  stage: deploy
+  extends: .default-rules
+  before_script:
+    - apk add --no-cache openssh
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
+    - ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts
+  script:
+    - rsync -avz --delete public/ "$SSH_USER@$SSH_HOST:$REMOTE_PATH"
