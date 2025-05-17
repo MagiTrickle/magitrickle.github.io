@@ -25,7 +25,9 @@ packages:
     expire_in: 1 hour
 
 hugo:
-  image: klakegg/hugo:ext-alpine
+  image:
+    name: registry.gitlab.com/pages/hugo:latest
+    entrypoint: [""]
   stage: pages
   extends: .default-rules
   script:
