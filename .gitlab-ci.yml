@@ -22,6 +22,7 @@ packages:
   artifacts:
     paths:
       - public
+    expire_in: 1 hour
 
 hugo:
   image: registry.gitlab.com/pages/hugo:latest
@@ -32,6 +33,7 @@ hugo:
   artifacts:
     paths:
       - public
+    expire_in: 1 hour
 
 pages:
   image: alpine:edge
