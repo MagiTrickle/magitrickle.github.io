@@ -25,7 +25,7 @@ packages:
     expire_in: 1 hour
 
 hugo:
-  image: klakegg/hugo:latest
+  image: klakegg/hugo:ext-alpine
   stage: pages
   extends: .default-rules
   script:
