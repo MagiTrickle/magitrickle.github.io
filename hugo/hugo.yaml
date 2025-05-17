@@ -1,0 +1,22 @@
+baseURL: https://bin.magitrickle.dev/
+title: MagiTrickle
+theme: hugo-book
+
+disablePathToLower: false
+enableGitInfo: false
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+  tableOfContents:
+    startLevel: 1
+
+params:
+  BookTheme: "auto"
+  BookToC: true
+  BookFavicon: "favicon.png"
+  BookLogo: "logo256.png"
+  BookSection: docs
+  BookSearch: false
+  BookComments: false

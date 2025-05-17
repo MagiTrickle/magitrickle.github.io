@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://gitlab.com/magitrickle/magitrickle/-/raw/develop/img/logo256.png" alt="MagiTrickle logo"/>
-</p>
-
 MagiTrickle
 =======
 
