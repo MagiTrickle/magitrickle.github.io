@@ -26,7 +26,7 @@ packages:
 
 hugo:
   image:
-    name: registry.gitlab.com/pages/hugo:latest
+    name: klakegg/hugo:ext-alpine
     entrypoint: [""]
   stage: pages
   extends: .default-rules
