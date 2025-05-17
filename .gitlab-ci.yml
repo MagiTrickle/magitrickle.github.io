@@ -1,6 +1,9 @@
 stages:
   - pages
 
+variables:
+  GIT_SUBMODULE_STRATEGY: normal
+
 .default-rules:
   rules:
     - if: $CI_COMMIT_REF_NAME == $CI_DEFAULT_BRANCH
