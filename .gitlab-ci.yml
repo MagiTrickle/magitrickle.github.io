@@ -25,9 +25,7 @@ packages:
     expire_in: 1 hour
 
 hugo:
-  image:
-    name: klakegg/hugo:ext-alpine
-    entrypoint: [""]
+  image: hugomods/hugo:exts
   stage: pages
   extends: .default-rules
   script:
