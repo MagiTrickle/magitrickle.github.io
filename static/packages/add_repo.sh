@@ -8,7 +8,7 @@ ARCH=$(opkg print-architecture | awk '{print $3, $2}' | sort -n | tail -n1 | awk
 echo "Определена архитектура: $ARCH"
 
 mkdir -p /opt/etc/opkg
-echo "src/gz magitrickle http://magitrickle.gitlab.io/packages/entware/$ARCH" > /opt/etc/opkg/magitrickle.conf
+echo "src/gz magitrickle http://bin.magitrickle.dev/packages/entware/$ARCH" > /opt/etc/opkg/magitrickle.conf
 
 echo "Репозиторий успешно добавлен!"
 echo "Не забудь выполнить \"opkg update && opkg install magitrickle\"!"
