@@ -30,7 +30,7 @@ hugo:
     paths:
       - public
 
-finalizing:
+pages:
   image: alpine:edge
   stage: pages
   extends: .default-rules
