@@ -1,0 +1,7 @@
+{{ range .Page.Pages }}
+    {{ partial "shortcodes/card" (dict
+        "link" .RelPermalink
+        "title" .Title
+        "icon" .Params.icon
+    ) }}
+{{ end }}
