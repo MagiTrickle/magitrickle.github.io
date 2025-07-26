@@ -1,0 +1,29 @@
+{{- $image := .src -}}
+{{- $alt := .alt | default "" -}}
+
+{{- if and $image (not (urls.Parse $image).Scheme) -}}
+  {{- with or (.Page.Resources.Get $image) (resources.Get $image) -}}
+    {{- $is2x := strings.Contains .Name "@2x" }}
+    {{- if $is2x }}
+        {{- $width  := div .Width 2 }}
+        {{- $height  := div .Height 2 }}
+        {{- $webp1x := .Process (printf "resize %dx%d webp" $width $height) }}
+        {{- $webp2x := .Process (printf "resize %dx%d webp" .Width .Height) }}
+        {{- $png1x  := .Process (printf "resize %dx%d png" $width $height) }}
+        {{- $png2x  := .Process (printf "resize %dx%d png" .Width .Height) }}
+        <picture>
+            <source type="image/webp" srcset="{{ $webp1x.RelPermalink }} 1x, {{ $webp2x.RelPermalink }} 2x">
+            <source type="image/png"  srcset="{{ $png1x.RelPermalink }} 1x, {{ $png2x.RelPermalink }} 2x">
+            <img src="{{ $png1x.RelPermalink }}" alt="{{ $alt }}" width="{{ $width }}" height="{{ $height }}" loading="lazy" decoding="async">
+        </picture>
+    {{- else }}
+        {{- $webp1x := .Process "webp" }}
+        {{- $png1x  := .Process "png" }}
+        <picture>
+            <source type="image/webp" srcset="{{ $webp1x.RelPermalink }} 1x">
+            <source type="image/png"  srcset="{{ $png1x.RelPermalink }} 1x">
+            <img src="{{ $png1x.RelPermalink }}" alt="{{ $alt }}" width="{{ $png1x.Width }}" height="{{ $png1x.Height }}" loading="lazy" decoding="async">
+        </picture>
+    {{- end }}
+  {{- end -}}
+{{- end -}}
