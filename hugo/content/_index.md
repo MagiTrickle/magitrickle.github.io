@@ -11,7 +11,7 @@ layout: hextra-home
 
 <div class="hx-mb-12">
 {{< hextra/hero-subtitle >}}
-  Маршрутизация трафика на основе DNS запросов<br class="sm:hx-block hx-hidden" />для роутеров Keenetic (под управлением [Entware](https://github.com/Entware/Entware))
+  Утилита для точечной маршрутизации сетевого трафика<br class="sm:hx-block hx-hidden" />по заданным доменным именам
 {{< /hextra/hero-subtitle >}}
 </div>
 

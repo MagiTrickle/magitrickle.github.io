@@ -60,7 +60,7 @@ menu:
         icon: gitlab
 
 params:
-  description: Маршрутизация трафика на основе DNS запросов для роутеров под управлением Entware
+  description: Утилита для точечной маршрутизации сетевого трафика по заданным доменным именам
 
   navbar:
     displayTitle: true
