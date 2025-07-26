@@ -1,1 +1,4 @@
+/hugo/.hugo_build.lock
+/hugo/resources/_gen
+
 /public
