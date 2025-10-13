@@ -58,6 +58,16 @@ menu:
       url: "https://gitlab.com/magitrickle"
       params:
         icon: gitlab
+  sidebar:
+    - identifier: externalSources
+      name: Внешние ресурсы
+      params:
+        type: separator
+      weight: 1
+    - identifier: web4core
+      name: "Генератор конфигов sing-box (web4core) ↗"
+      url: "https://spatiumstas.github.io/web4core/"
+      weight: 2
 
 params:
   description: Утилита для точечной маршрутизации сетевого трафика по заданным доменным именам
