@@ -29,8 +29,22 @@ opkg update && opkg install magitrickle
 
 {{% /steps %}}
 
-Дальнейшее обновление можно осуществлять с помощью:
+## Дополнительные команды
+
+### Обновление пакета
+
 ```shell
 opkg update && opkg install magitrickle
 /opt/etc/init.d/S99magitrickle restart
+```
+
+### Удаление пакета
+
+```shell
+/opt/etc/init.d/S99magitrickle stop
+opkg remove magitrickle
+# Очистка конфигурации (при желании)
+rm -rf /opt/var/lib/magitrickle
+# Удаление репозитория из Entware
+rm /opt/etc/opkg/magitrickle.conf
 ```
