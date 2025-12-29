@@ -22,7 +22,7 @@ cd $DOWNLOAD_DIR
 download_latest_release "https://gitlab.com" 69165954
 
 # Move packages to their architecture
-for ipk in $DOWNLOAD_DIR/*.ipk; do
+for ipk in $DOWNLOAD_DIR/*_entware_*.ipk; do
   cd $(mktemp -d)
   tar -xf "$ipk"
   mkdir -p control
