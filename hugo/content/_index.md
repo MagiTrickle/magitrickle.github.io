@@ -11,7 +11,7 @@ layout: hextra-home
 
 <div class="hx-mb-12">
 {{< hextra/hero-subtitle >}}
-  Утилита для точечной маршрутизации сетевого трафика <br class="sm:hx-block hx-hidden" />по заданным доменным именам
+  Утилита для точечной маршрутизации сетевого трафика&nbsp;<br class="sm:hx-block hx-hidden" />по заданным доменным именам
 {{< /hextra/hero-subtitle >}}
 </div>
 
