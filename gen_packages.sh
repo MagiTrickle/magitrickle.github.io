@@ -5,6 +5,7 @@ WORK_DIR=$(pwd)
 PAGES_DIR="$WORK_DIR/public"
 PACKAGES_DIR="$PAGES_DIR/packages"
 ENTWARE_DIR="$PACKAGES_DIR/entware"
+OPENWRT_DIR="$PACKAGES_DIR/openwrt/ipk"
 
 download_latest_release() {
   GITLAB_HOST="$1"
@@ -20,6 +21,10 @@ download_latest_release() {
 DOWNLOAD_DIR=$(mktemp -d)
 cd $DOWNLOAD_DIR
 download_latest_release "https://gitlab.com" 69165954
+
+#
+# Entware
+#
 
 # Move packages to their architecture
 for ipk in $DOWNLOAD_DIR/*_entware_*.ipk; do
@@ -41,3 +46,26 @@ for arch in $ENTWARE_DIR/*/; do
   gzip -k Packages
 done
 
+#
+# OpenWRT
+#
+
+# Move packages to their architecture
+for ipk in $DOWNLOAD_DIR/*_openwrt_*.ipk; do
+  cd $(mktemp -d)
+  tar -xf "$ipk"
+  mkdir -p control
+  tar -xf control.tar.* -C control
+  arch=$(grep '^Architecture:' control/control | awk '{print $2}')
+  dest="$OPENWRT_DIR/$arch"
+  mkdir -p "$dest"
+  mv "$ipk" "$dest/"
+done
+
+# Generate Packages files
+for arch in $OPENWRT_DIR/*/; do
+  [[ ! -d $arch ]] && continue
+  cd "$arch"
+  opkg-make-index . > Packages
+  gzip -k Packages
+done
