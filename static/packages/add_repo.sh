@@ -63,7 +63,7 @@ EOF
     exit 1
   fi
 
-  mkdir -p /opt/etc/opkg
+  mkdir -p /etc/opkg
   printf "%s\n" "$opkg_repos" > /etc/opkg/magitrickle.conf
 
   echo "Репозиторий успешно добавлен!"
