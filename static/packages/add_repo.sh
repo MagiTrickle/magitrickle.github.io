@@ -1,37 +1,121 @@
 #!/bin/sh
 
-if [ ! -f /opt/etc/entware_release ]; then
-  echo "Не удалось определить принадлежность данного устройства к Entware"
-  exit 1
+#
+# OpenWRT
+#
+
+if [ -f /etc/openwrt_release ]; then
+  echo "Определена платформа OpenWRT"
+
+  if [ ! -f /bin/opkg ]; then
+    echo "Не обнаружен пакетный менеджер \"opkg\""
+    echo "(Версии OpenWRT 25 и выше временно не поддерживаются)"
+    exit 1
+  fi
+
+  found=0
+  opkg_repos=""
+
+  while read -r _ ARCH _; do
+    if [ "$ARCH" = "aarch64_cortex-a53" ] \
+    || [ "$ARCH" = "aarch64_cortex-a72" ] \
+    || [ "$ARCH" = "aarch64_cortex-a76" ] \
+    || [ "$ARCH" = "aarch64_generic" ] \
+    || [ "$ARCH" = "arm_arm1176jzf-s_vfp" ] \
+    || [ "$ARCH" = "arm_arm926ej-s" ] \
+    || [ "$ARCH" = "arm_cortex-a15_neon-vfpv4" ] \
+    || [ "$ARCH" = "arm_cortex-a5_vfpv4" ] \
+    || [ "$ARCH" = "arm_cortex-a7" ] \
+    || [ "$ARCH" = "arm_cortex-a7_neon-vfpv4" ] \
+    || [ "$ARCH" = "arm_cortex-a7_vfpv4" ] \
+    || [ "$ARCH" = "arm_cortex-a8_vfpv3" ] \
+    || [ "$ARCH" = "arm_cortex-a9" ] \
+    || [ "$ARCH" = "arm_cortex-a9_neon" ] \
+    || [ "$ARCH" = "arm_cortex-a9_vfpv3-d16" ] \
+    || [ "$ARCH" = "arm_fa526" ] \
+    || [ "$ARCH" = "arm_xscale" ] \
+    || [ "$ARCH" = "i386_pentium4" ] \
+    || [ "$ARCH" = "i386_pentium-mmx" ] \
+    || [ "$ARCH" = "loongarch64_generic" ] \
+    || [ "$ARCH" = "mips_24kc" ] \
+    || [ "$ARCH" = "mips_4kec" ] \
+    || [ "$ARCH" = "mips64el_mips64r2" ] \
+    || [ "$ARCH" = "mips64_mips64r2" ] \
+    || [ "$ARCH" = "mips64_octeonplus" ] \
+    || [ "$ARCH" = "mipsel_24kc_24kf" ] \
+    || [ "$ARCH" = "mipsel_24kc" ] \
+    || [ "$ARCH" = "mipsel_74kc" ] \
+    || [ "$ARCH" = "mipsel_mips32" ] \
+    || [ "$ARCH" = "mips_mips32" ] \
+    || [ "$ARCH" = "riscv64_generic" ] \
+    || [ "$ARCH" = "x86_64" ]; then
+      echo "Определена архитектура: $ARCH"
+      found=1
+      opkg_repos="${opkg_repos}src/gz magitrickle_${ARCH} http://bin.magitrickle.dev/packages/openwrt/ipk/${ARCH}
+"
+    fi
+  done <<EOF
+$(/bin/opkg print-architecture)
+EOF
+
+  if [ "$found" -eq 0 ]; then
+    echo "Не найдено поддерживаемых архитектур" >&2
+    exit 1
+  fi
+
+  mkdir -p /opt/etc/opkg
+  printf "%s\n" "$opkg_repos" > /etc/opkg/magitrickle.conf
+
+  echo "Репозиторий успешно добавлен!"
+  echo "Не забудь выполнить \"opkg update && opkg install magitrickle\"!"
+
+  exit 0
 fi
 
-found=0
-opkg_repos=""
+#
+# Entware
+#
 
-while read -r _ ARCH _; do
-  if [ "$ARCH" = "aarch64-3.4" ] \
-  || [ "$ARCH" = "aarch64-3.4_kn" ] \
-  || [ "$ARCH" = "armv7-3.2" ] \
-  || [ "$ARCH" = "mips-3.4" ] \
-  || [ "$ARCH" = "mips-3.4_kn" ] \
-  || [ "$ARCH" = "mipsel-3.4" ] \
-  || [ "$ARCH" = "mipsel-3.4_kn" ]; then
-    echo "Определена архитектура: $ARCH"
-    found=1
-    opkg_repos="${opkg_repos}src/gz magitrickle_${ARCH} http://bin.magitrickle.dev/packages/entware/${ARCH}
+if [ -f /opt/etc/entware_release ]; then
+  echo "Определена платформа Entware"
+
+  found=0
+  opkg_repos=""
+
+  while read -r _ ARCH _; do
+    if [ "$ARCH" = "aarch64-3.4" ] \
+    || [ "$ARCH" = "aarch64-3.4_kn" ] \
+    || [ "$ARCH" = "armv7-3.2" ] \
+    || [ "$ARCH" = "mips-3.4" ] \
+    || [ "$ARCH" = "mips-3.4_kn" ] \
+    || [ "$ARCH" = "mipsel-3.4" ] \
+    || [ "$ARCH" = "mipsel-3.4_kn" ]; then
+      echo "Определена архитектура: $ARCH"
+      found=1
+      opkg_repos="${opkg_repos}src/gz magitrickle_${ARCH} http://bin.magitrickle.dev/packages/entware/${ARCH}
 "
-  fi
-done <<EOF
+    fi
+  done <<EOF
 $(/opt/bin/opkg print-architecture)
 EOF
 
-if [ "$found" -eq 0 ]; then
-  echo "Не найдено поддерживаемых архитектур" >&2
-  exit 1
+  if [ "$found" -eq 0 ]; then
+    echo "Не найдено поддерживаемых архитектур" >&2
+    exit 1
+  fi
+
+  mkdir -p /opt/etc/opkg
+  printf "%s\n" "$opkg_repos" > /opt/etc/opkg/magitrickle.conf
+
+  echo "Репозиторий успешно добавлен!"
+  echo "Не забудь выполнить \"opkg update && opkg install magitrickle\"!"
+
+  exit 0
 fi
 
-mkdir -p /opt/etc/opkg
-printf "%s\n" "$opkg_repos" > /opt/etc/opkg/magitrickle.conf
+#
+# Unknown
+#
 
-echo "Репозиторий успешно добавлен!"
-echo "Не забудь выполнить \"opkg update && opkg install magitrickle\"!"
+echo "Не удалось определить платформу"
+exit 1
