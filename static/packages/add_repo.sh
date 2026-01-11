@@ -87,8 +87,8 @@ if [ -f /opt/etc/entware_release ]; then
   opkg_repos=""
 
   while read -r _ ARCH _; do
-    if [ "$ARCH" = "aarch64-3.4" ] \
-    || [ "$ARCH" = "aarch64-3.4_kn" ] \
+    if [ "$ARCH" = "aarch64-3.10" ] \
+    || [ "$ARCH" = "aarch64-3.10_kn" ] \
     || [ "$ARCH" = "armv7-3.2" ] \
     || [ "$ARCH" = "mips-3.4" ] \
     || [ "$ARCH" = "mips-3.4_kn" ] \
