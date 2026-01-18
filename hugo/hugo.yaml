@@ -115,8 +115,8 @@ params:
       tokenize: forward
 
   editURL:
-    enable: false
-    base: "https://gitlab.com/magitrickle/edit/main/exampleSite/content"
+    enable: true
+    base: "https://gitlab.com/magitrickle/magitrickle.gitlab.io/edit/main/hugo/content"
 
   blog:
     list:
