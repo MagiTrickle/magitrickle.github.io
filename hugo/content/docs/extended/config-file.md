@@ -8,10 +8,12 @@ weight: 1
 {{< /callout >}}
 
 ```yaml {filename="/opt/var/lib/magitrickle/config.yaml"}
-configVersion: 0.1.2
+configVersion: 0.1.3
 app:                          # Настройки программы
   httpWeb:
     enabled: true             # Включение HTTP сервера
+    auth:
+      enabled: true           # Включение HTTP авторизации
     host:
       address: '[::]'         # Адрес, который будет слушать программа для приёма HTTP запросов
       port: 8080              # Порт
@@ -26,6 +28,9 @@ app:                          # Настройки программы
     disableRemap53: false     # Флаг отключения перепривязки 53 порта
     disableFakePTR: false     # Флаг отключения подделки PTR записи (без неё есть проблемы, может быть будет исправлено в будущем)
     disableDropAAAA: false    # Флаг отключения откидывания AAAA записей
+    maxIdleConns: 10          # Количество поддерживаемых соединений с Upstream-сервером
+    maxConcurrent: 100        # Количество одновременно обрабатываемых запросов в одну единицу времени
+    timeout: 5000             # Время жизни одного DNS запроса
   netfilter:
     iptables:
       chainPrefix: MT_        # Префикс для названий цепочек IPTables
