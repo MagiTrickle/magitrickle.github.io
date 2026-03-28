@@ -55,7 +55,7 @@ if [ -f /etc/openwrt_release ]; then
 #    || [ "$ARCH" = "x86_64" ]; then
 #      echo "Определена архитектура: $ARCH"
 #      found=1
-#      opkg_repos="${opkg_repos}src/gz magitrickle_${ARCH} http://bin.magitrickle.dev/packages/openwrt/ipk/${ARCH}
+#      opkg_repos="${opkg_repos}src/gz magitrickle_${ARCH} http://bin.magitrickle.dev/packages/openwrt/snapshots-ipk/${ARCH}
 #"
 #    fi
 #  done <<EOF

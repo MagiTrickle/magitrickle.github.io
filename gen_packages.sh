@@ -5,7 +5,8 @@ WORK_DIR=$(pwd)
 PAGES_DIR="$WORK_DIR/public"
 PACKAGES_DIR="$PAGES_DIR/packages"
 ENTWARE_DIR="$PACKAGES_DIR/entware"
-OPENWRT_DIR="$PACKAGES_DIR/openwrt/ipk"
+OPENWRT_IPK_DIR="$PACKAGES_DIR/openwrt/snapshots-ipk"
+OPENWRT_APK_DIR="$PACKAGES_DIR/openwrt/snapshots-apk"
 
 download_latest_release() {
   GITLAB_HOST="$1"
@@ -57,13 +58,13 @@ for ipk in $DOWNLOAD_DIR/*_openwrt_*.ipk; do
   mkdir -p control
   tar -xf control.tar.* -C control
   arch=$(grep '^Architecture:' control/control | awk '{print $2}')
-  dest="$OPENWRT_DIR/$arch"
+  dest="$OPENWRT_IPK_DIR/$arch"
   mkdir -p "$dest"
   mv "$ipk" "$dest/"
 done
 
 # Generate Packages files
-for arch in $OPENWRT_DIR/*/; do
+for arch in $OPENWRT_IPK_DIR/*/; do
   [[ ! -d $arch ]] && continue
   cd "$arch"
   opkg-make-index . > Packages
