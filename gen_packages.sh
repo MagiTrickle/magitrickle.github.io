@@ -66,9 +66,20 @@ for ipk in $DOWNLOAD_DIR/*_openwrt_*.ipk; do
   mv "$ipk" "$dest/"
 done
 
+for apk in $DOWNLOAD_DIR/*_openwrt_*.apk; do
+  arch=$(apk --allow-untrusted adbdump "$apk" | grep '^  arch:' | awk '{print $2}')
+  dest="$OPENWRT_APK_DIR/$arch"
+  mkdir -p "$dest"
+  mv "$apk" "$dest/"
+done
+
 # Generating sign keys
 if [ ! -s "${BUILD_KEY}" ]; then
   python3 "${WORK_DIR}/usign.py" -G -s "${BUILD_KEY}" -p "${BUILD_KEY}.pub" -c "MagiTrickle key"
+fi
+
+if [ ! -s "${BUILD_KEY_APK_SEC}" ]; then
+  openssl ecparam -name prime256v1 -genkey -noout -out "${BUILD_KEY_APK_SEC}"
 fi
 
 # Generate Packages files
@@ -86,4 +97,10 @@ for arch in $OPENWRT_IPK_DIR/*/; do
 
   gzip -9nc Packages > Packages.gz
   python3 "${WORK_DIR}/usign.py" -S -m Packages -s "${BUILD_KEY}"
+done
+
+for arch in $OPENWRT_APK_DIR/*/; do
+  [[ ! -d $arch ]] && continue
+  cd "$arch"
+  apk mkndx --root . --sign ${BUILD_KEY_APK_SEC} --output packages.adb $(ls *.apk)
 done
