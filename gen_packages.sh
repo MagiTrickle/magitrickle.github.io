@@ -2,6 +2,9 @@
 
 WORK_DIR=$(pwd)
 
+if [ -z "$BUILD_KEY" ]; then
+    BUILD_KEY="$WORK_DIR/key-build"
+fi
 PAGES_DIR="$WORK_DIR/public"
 PACKAGES_DIR="$PAGES_DIR/packages"
 ENTWARE_DIR="$PACKAGES_DIR/entware"
@@ -44,7 +47,7 @@ for arch in $ENTWARE_DIR/*/; do
   [[ ! -d $arch ]] && continue
   cd "$arch"
   opkg-make-index . > Packages
-  gzip -k Packages
+  gzip -9nc Packages > Packages.gz
 done
 
 #
@@ -63,10 +66,41 @@ for ipk in $DOWNLOAD_DIR/*_openwrt_*.ipk; do
   mv "$ipk" "$dest/"
 done
 
+for apk in $DOWNLOAD_DIR/*_openwrt_*.apk; do
+  arch=$(apk --allow-untrusted adbdump "$apk" | grep '^  arch:' | awk '{print $2}')
+  dest="$OPENWRT_APK_DIR/$arch"
+  mkdir -p "$dest"
+  mv "$apk" "$dest/"
+done
+
+# Generating sign keys
+if [ ! -s "${BUILD_KEY}" ]; then
+  python3 "${WORK_DIR}/usign.py" -G -s "${BUILD_KEY}" -p "${BUILD_KEY}.pub" -c "MagiTrickle key"
+fi
+
+if [ ! -s "${BUILD_KEY_APK_SEC}" ]; then
+  openssl ecparam -name prime256v1 -genkey -noout -out "${BUILD_KEY_APK_SEC}"
+fi
+
 # Generate Packages files
 for arch in $OPENWRT_IPK_DIR/*/; do
   [[ ! -d $arch ]] && continue
   cd "$arch"
   opkg-make-index . > Packages
-  gzip -k Packages
+
+  # Applying padding in "Packages" to workaround usign SHA-512 bug!
+  case $(( (64 + $(stat -L -c%s Packages)) % 128 )) in
+    110|111)
+      printf '\n\n' >> Packages
+      ;;
+  esac
+
+  gzip -9nc Packages > Packages.gz
+  python3 "${WORK_DIR}/usign.py" -S -m Packages -s "${BUILD_KEY}"
+done
+
+for arch in $OPENWRT_APK_DIR/*/; do
+  [[ ! -d $arch ]] && continue
+  cd "$arch"
+  apk --allow-untrusted mkndx --root . --sign ${BUILD_KEY_APK_SEC} --output packages.adb $(ls *.apk)
 done
