@@ -2,6 +2,9 @@
 
 WORK_DIR=$(pwd)
 
+if [ -z "$BUILD_KEY" ]; then
+    BUILD_KEY="$WORK_DIR/key-build"
+fi
 PAGES_DIR="$WORK_DIR/public"
 PACKAGES_DIR="$PAGES_DIR/packages"
 ENTWARE_DIR="$PACKAGES_DIR/entware"
@@ -63,10 +66,24 @@ for ipk in $DOWNLOAD_DIR/*_openwrt_*.ipk; do
   mv "$ipk" "$dest/"
 done
 
+# Generating sign keys
+if [ ! -s "${BUILD_KEY}" ]; then
+		usign -G -s "${BUILD_KEY}" -p "${BUILD_KEY}.pub" -c "MagiTrickle key"
+fi
+
 # Generate Packages files
 for arch in $OPENWRT_IPK_DIR/*/; do
   [[ ! -d $arch ]] && continue
   cd "$arch"
   opkg-make-index . > Packages
+
+  # Applying padding in "Packages" to workaround usign SHA-512 bug!
+  case $(( (64 + $(stat -L -c%s Packages)) % 128 )) in
+    110|111)
+      printf '\n\n' >> Packages
+      ;;
+  esac
+
   gzip -9nc Packages > Packages.gz
+  usign -S -m Packages -s "${BUILD_KEY}"
 done
