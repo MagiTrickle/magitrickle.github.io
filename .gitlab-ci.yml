@@ -18,7 +18,7 @@ packages:
   before_script:
     - echo "https://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories
     - apk update
-    - apk add opkg-utils curl jq bash python3 py3-cryptography
+    - apk add opkg-utils curl jq bash python3 py3-cryptography openssl
   script:
     - ./gen_packages.sh
   artifacts:
