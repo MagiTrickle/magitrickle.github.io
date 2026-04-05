@@ -68,7 +68,7 @@ done
 
 # Generating sign keys
 if [ ! -s "${BUILD_KEY}" ]; then
-		usign -G -s "${BUILD_KEY}" -p "${BUILD_KEY}.pub" -c "MagiTrickle key"
+  python3 "${WORK_DIR}/usign.py" -G -s "${BUILD_KEY}" -p "${BUILD_KEY}.pub" -c "MagiTrickle key"
 fi
 
 # Generate Packages files
@@ -85,5 +85,5 @@ for arch in $OPENWRT_IPK_DIR/*/; do
   esac
 
   gzip -9nc Packages > Packages.gz
-  usign -S -m Packages -s "${BUILD_KEY}"
+  python3 "${WORK_DIR}/usign.py" -S -m Packages -s "${BUILD_KEY}"
 done
