@@ -68,10 +68,13 @@ for ipk in "${DOWNLOAD_DIR}"/*_openwrt_*.ipk; do
 done
 
 for apk in "${DOWNLOAD_DIR}"/*_openwrt_*.apk; do
-  arch=$(apk --allow-untrusted adbdump "${apk}" | grep '^  arch:' | awk '{print $2}')
+  adbdump=$(apk --allow-untrusted adbdump "${apk}")
+  arch=$(grep '^  arch:' <<< "${adbdump}" | head -1 | awk '{print $2}')
+  name=$(grep '^  name:' <<< "${adbdump}" | head -1 | awk '{print $2}')
+  version=$(grep '^  version:' <<< "${adbdump}" | head -1 | awk '{print $2}')
   dest="${OPENWRT_APK_DIR}/${arch}"
   mkdir -p "${dest}"
-  mv "${apk}" "${dest}/"
+  mv "${apk}" "${dest}/${name}-${version}.apk"
 done
 
 # Generating sign keys
