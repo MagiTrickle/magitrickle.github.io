@@ -12,13 +12,12 @@ variables:
     - when: manual
 
 packages:
-  image: alpine:edge
+  image: alpine:3.23
   stage: generating
   extends: .default-rules
   before_script:
-    - echo "https://dl-cdn.alpinelinux.org/alpine/edge/testing" >> /etc/apk/repositories
-    - apk update
-    - apk add opkg-utils curl jq bash python3 py3-cryptography openssl
+    - apk add --no-cache curl jq bash python3 py3-cryptography openssl
+    - apk add --no-cache opkg-utils --repository "https://dl-cdn.alpinelinux.org/alpine/edge/testing"
   script:
     - ./gen_packages.sh
   artifacts:
@@ -38,7 +37,7 @@ hugo:
     expire_in: 1 hour
 
 pages:
-  image: alpine:edge
+  image: alpine:3.23
   stage: pages
   extends: .default-rules
   needs:
@@ -51,7 +50,7 @@ pages:
   publish: public
 
 deploy:
-  image: alpine:latest
+  image: alpine:3.23
   stage: deploy
   extends: .default-rules
   needs:
