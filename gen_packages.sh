@@ -44,7 +44,7 @@ for arch in $ENTWARE_DIR/*/; do
   [[ ! -d $arch ]] && continue
   cd "$arch"
   opkg-make-index . > Packages
-  gzip -k Packages
+  gzip -9nc Packages > Packages.gz
 done
 
 #
@@ -68,5 +68,5 @@ for arch in $OPENWRT_IPK_DIR/*/; do
   [[ ! -d $arch ]] && continue
   cd "$arch"
   opkg-make-index . > Packages
-  gzip -k Packages
+  gzip -9nc Packages > Packages.gz
 done
