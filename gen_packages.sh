@@ -102,5 +102,5 @@ done
 for arch in $OPENWRT_APK_DIR/*/; do
   [[ ! -d $arch ]] && continue
   cd "$arch"
-  apk mkndx --root . --sign ${BUILD_KEY_APK_SEC} --output packages.adb $(ls *.apk)
+  apk --allow-untrusted mkndx --root . --sign ${BUILD_KEY_APK_SEC} --output packages.adb $(ls *.apk)
 done
