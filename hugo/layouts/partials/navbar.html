@@ -31,35 +31,38 @@
     </a>
 
     {{- $currentPage := . -}}
-    {{- range .Site.Menus.main -}}
-      {{- if eq .Params.type "search" -}}
-        {{- partial "search.html" (dict "params" .Params) -}}
+    {{- $mainMenu := .Site.Menus.main -}}
+    {{- $menuLen := len $mainMenu -}}
+    {{- range $i, $item := $mainMenu -}}
+      {{- $isLast := eq (add $i 1) $menuLen -}}
+      {{- if eq $item.Params.type "search" -}}
+        {{- partial "search.html" (dict "params" $item.Params) -}}
       {{- else -}}
-        {{- $link := .URL -}}
+        {{- $link := $item.URL -}}
         {{- $external := strings.HasPrefix $link "http" -}}
-        {{- with .PageRef -}}
+        {{- with $item.PageRef -}}
           {{- if hasPrefix . "/" -}}
             {{- $link = relLangURL (strings.TrimPrefix "/" .) -}}
           {{- end -}}
         {{- end -}}
 
         {{/* Display icon menu item */}}
-        {{- if .Params.icon -}}
-          {{- $rel := cond (eq .Params.icon "mastodon") "noreferrer me" "noreferrer" }}
-          <a class="hx-p-2 hx-text-current" {{ if $external }}target="_blank" rel="{{ $rel }}"{{ end }} href="{{ $link }}" title="{{ or (T .Identifier) .Name | safeHTML }}">
-            {{- partial "utils/icon.html" (dict "name" .Params.icon "attributes" "height=24") -}}
-            <span class="hx-sr-only">{{ or (T .Identifier) .Name | safeHTML }}</span>
+        {{- if $item.Params.icon -}}
+          {{- $rel := cond (eq $item.Params.icon "mastodon") "noreferrer me" "noreferrer" }}
+          <a class="hx-p-2 hx-text-current{{ if $isLast }} -hx-mr-2{{ end }}" {{ if $external }}target="_blank" rel="{{ $rel }}"{{ end }} href="{{ $link }}" title="{{ or (T $item.Identifier) $item.Name | safeHTML }}">
+            {{- partial "utils/icon.html" (dict "name" $item.Params.icon "attributes" "height=24") -}}
+            <span class="hx-sr-only">{{ or (T $item.Identifier) $item.Name | safeHTML }}</span>
           </a>
         {{- else -}}
-          {{- $active := or ($currentPage.HasMenuCurrent "main" .) ($currentPage.IsMenuCurrent "main" .) -}}
+          {{- $active := or ($currentPage.HasMenuCurrent "main" $item) ($currentPage.IsMenuCurrent "main" $item) -}}
           {{- $activeClass := cond $active "hx-font-medium" "hx-text-gray-600 hover:hx-text-gray-800 dark:hx-text-gray-400 dark:hover:hx-text-gray-200" -}}
           <a
-            title="{{ or (T .Identifier) .Name | safeHTML }}"
+            title="{{ or (T $item.Identifier) $item.Name | safeHTML }}"
             href="{{ $link }}"
             {{ if $external }}target="_blank" rel="noreferrer"{{ end }}
-            class="hx-text-sm contrast-more:hx-text-gray-700 contrast-more:dark:hx-text-gray-100 hx-relative -hx-ml-2 hx-hidden hx-whitespace-nowrap hx-p-2 md:hx-inline-block {{ $activeClass }}"
+            class="hx-text-sm contrast-more:hx-text-gray-700 contrast-more:dark:hx-text-gray-100 hx-relative -hx-ml-2 hx-hidden hx-whitespace-nowrap hx-p-2 md:hx-inline-block {{ $activeClass }}{{ if $isLast }} -hx-mr-2{{ end }}"
           >
-            <span class="hx-text-center">{{ or (T .Identifier) .Name | safeHTML }}</span>
+            <span class="hx-text-center">{{ or (T $item.Identifier) $item.Name | safeHTML }}</span>
           </a>
         {{- end -}}
       {{- end -}}
