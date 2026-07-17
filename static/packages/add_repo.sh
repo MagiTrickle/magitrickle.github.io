@@ -86,7 +86,7 @@ EOF
       case "${url}" in
         ""|\#*) continue ;;
       esac
-      ARCH=$(echo "${url}" | sed -n 's|^https://downloads\.openwrt\.org/releases/.*/packages/\([^/]*\)/packages/packages\.adb$|\1|p')
+      ARCH=$(echo "${url}" | sed -n 's|.*/\([^/]*\)/packages/packages\.adb$|\1|p')
       if [ "$ARCH" = "aarch64_cortex-a53" ] \
       || [ "$ARCH" = "aarch64_cortex-a72" ] \
       || [ "$ARCH" = "aarch64_cortex-a76" ] \
