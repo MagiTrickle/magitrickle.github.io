@@ -90,7 +90,7 @@ opkg remove magitrickle
 
 # Очистка конфигурации (при желании)
 rm -rf /etc/magitrickle
-# Удаление репозитория из Entware
+# Удаление репозитория из opkg
 rm /etc/opkg/magitrickle.conf
 rm /etc/opkg/keys/6cef96cd3b8f66b0
 ```
