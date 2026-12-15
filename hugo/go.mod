@@ -1,4 +1,4 @@
-module gitlab.com/magitrickle/magitrickle.gitlab.io
+module github.com/magitrickle/magitrickle.github.io
 
 go 1.21
 

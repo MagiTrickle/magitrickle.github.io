@@ -53,11 +53,11 @@ menu:
       weight: 98
       params:
         type: search
-    - name: GitLab
+    - name: GitHub
       weight: 99
-      url: "https://gitlab.com/magitrickle"
+      url: "https://github.com/MagiTrickle"
       params:
-        icon: gitlab
+        icon: github
   sidebar:
     - identifier: externalSources
       name: Внешние ресурсы
@@ -116,7 +116,7 @@ params:
 
   editURL:
     enable: true
-    base: "https://gitlab.com/magitrickle/magitrickle.gitlab.io/edit/main/hugo/content"
+    base: "https://github.com/MagiTrickle/magitrickle.github.io/edit/main/hugo/content"
 
   blog:
     list:
