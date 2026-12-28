@@ -15,7 +15,7 @@ outputs:
 defaultContentLanguage: ru
 languages:
   ru:
-    languageName: Русский
+    label: Русский
     weight: 1
     title: MagiTrickle
 
@@ -65,7 +65,7 @@ menu:
         type: separator
       weight: 1
     - identifier: web4core
-      name: "Генератор конфигов sing-box (web4core) ↗"
+      name: "Генератор конфигов (web4core) ↗"
       url: "https://spatiumstas.github.io/web4core/"
       weight: 2
 

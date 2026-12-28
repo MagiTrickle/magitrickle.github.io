@@ -19,12 +19,6 @@ wget -qO- http://bin.magitrickle.dev/packages/add_repo.sh | sh
 apk update && apk add magitrickle
 ```
 
-### Запуск пакета
-
-```shell
-service magitrickle start
-```
-
 {{% /steps %}}
 
 ## Дополнительные команды
@@ -33,7 +27,6 @@ service magitrickle start
 
 ```shell
 apk update && apk add magitrickle
-service magitrickle restart
 ```
 
 ### Удаление пакета
@@ -65,12 +58,6 @@ wget -qO- http://bin.magitrickle.dev/packages/add_repo.sh | sh
 opkg update && opkg install magitrickle
 ```
 
-### Запуск пакета
-
-```shell
-service magitrickle start
-```
-
 {{% /steps %}}
 
 ## Дополнительные команды
@@ -79,7 +66,6 @@ service magitrickle start
 
 ```shell
 opkg update && opkg install magitrickle
-service magitrickle restart
 ```
 
 ### Удаление пакета

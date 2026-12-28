@@ -12,6 +12,10 @@ aliases:
 * DD-WRT: [Установка Entware (wiki.dd-wrt.com)](https://wiki.dd-wrt.com/wiki/index.php/Installing_Entware/ru)
 * Asuswrt-Merlin: [Entware (github.com/RMerl/asuswrt-merlin.ng)](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Entware)
 
+{{< callout type="info" >}}
+На роутерах Keenetic для автоматического перехвата DNS через `NFQUEUE` (включая внешние DNS-серверы) рекомендуется установить системный компонент «Модули расширения для Netfilter».
+{{< /callout >}}
+
 ## Установка с помощью репозитория пакетов
 
 {{% steps %}}
@@ -28,12 +32,6 @@ wget -qO- http://bin.magitrickle.dev/packages/add_repo.sh | sh
 opkg update && opkg install magitrickle
 ```
 
-### Запуск пакета
-
-```shell
-/opt/etc/init.d/S99magitrickle start
-```
-
 {{% /steps %}}
 
 ## Дополнительные команды
@@ -42,7 +40,6 @@ opkg update && opkg install magitrickle
 
 ```shell
 opkg update && opkg install magitrickle
-/opt/etc/init.d/S99magitrickle restart
 ```
 
 ### Удаление пакета
