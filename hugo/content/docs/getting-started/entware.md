@@ -13,7 +13,7 @@ aliases:
 * Asuswrt-Merlin: [Entware (github.com/RMerl/asuswrt-merlin.ng)](https://github.com/RMerl/asuswrt-merlin.ng/wiki/Entware)
 
 {{< callout type="info" >}}
-На роутерах Keenetic для автоматического перехвата DNS через `NFQUEUE` (включая внешние DNS-серверы) рекомендуется установить системный компонент «Модули расширения для Netfilter».
+На роутерах Keenetic для автоматического перехвата DNS через `NFQUEUE` (включая внешние DNS-серверы) и работы правил `DSCP` рекомендуется установить системный компонент «Модули ядра подсистемы Netfilter».
 {{< /callout >}}
 
 ## Установка с помощью репозитория пакетов
